@@ -75,7 +75,7 @@ const state = {
 
   // Coordinate axes
   axesHelper: null,
-  axesVisible: false,
+  axesVisible: true,
 };
 
 let splatMesh = null;
@@ -842,8 +842,8 @@ const guiParams = {
   },
   samplingRate: 100,
   applySample: () => applySampling(guiParams.samplingRate),
-  inertia: true,
-  showAxes: false,
+  inertia: false,
+  showAxes: true,
   axesLength: 1,
   reset: resetSelection,
   rescale: () => rescaleModel(guiParams.newDistance),
@@ -888,6 +888,9 @@ gui.add(guiParams, "newDistance").name("New Distance");
 gui.add(guiParams, "rescale").name("Apply Rescale");
 gui.add(guiParams, "reset").name("Reset Points");
 gui.add(guiParams, "exportPly").name("Export PLY");
+
+controls.staticMoving = !guiParams.inertia;
+if (guiParams.showAxes) createOrUpdateAxes();
 
 // ============================================================================
 // File Loading
